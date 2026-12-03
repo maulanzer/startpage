@@ -131,7 +131,7 @@ async function initialize() {
     DATA.bookmarks = bookmarks;
 
     initializeBanner();
-    initializeSearch();
+    setupSearch();
     initializeBookmarkSystem();
 
     updateLocalDate();
