@@ -1,0 +1,1878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e8e8dc">
+<title>Web Desk — Personal Startpage</title>
+
+<style>
+:root {
+  --bg: #e8e8dc;
+  --panel: #f4f3e9;
+  --panel2: #e1e4d8;
+  --border: #b9bdad;
+  --text: #343b34;
+  --muted: #788074;
+  --link: #567b68;
+  --accent: #8a9c80;
+  --danger: #a15e58;
+  --shadow: 0 2px 5px #5552;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  background-image: radial-gradient(#8b9880 0.55px, transparent 0.55px);
+  background-size: 17px 17px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #344f40;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#page {
+  width: min(920px, calc(100% - 28px));
+  margin: 28px auto;
+}
+
+/* HEADER */
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.banner {
+  height: auto;
+  aspect-ratio: 4 / 1;
+  min-height: 100px;
+  max-height: 210px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+  background: #aebda5;
+  box-shadow: var(--shadow);
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-label {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  color: white;
+  text-shadow: 1px 1px 3px #222;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* INTRO */
+
+.intro {
+  padding: 17px 0 12px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(23px, 4vw, 31px);
+  letter-spacing: -1px;
+}
+
+.intro p {
+  color: var(--muted);
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+/* SEARCH */
+
+.search-area {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-area .search-icon {
+  padding-left: 5px;
+  color: var(--muted);
+}
+
+.search-area input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  padding: 7px 2px;
+  font-size: 13px;
+}
+
+.search-area button {
+  background: var(--accent);
+  color: white;
+  border: 1px solid #7e9275;
+  padding: 6px 15px;
+  font-size: 11px;
+}
+
+.search-area button:hover {
+  background: #708568;
+}
+
+.search-hint {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 5px 3px 0;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  margin-top: 22px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.section-heading .right {
+  margin-left: auto;
+}
+
+/* WIDGETS */
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.widget {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 11px;
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+
+.widget-title {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.date-main {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.date-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.hijri {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  color: var(--link);
+}
+
+.clock-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+}
+
+.clock-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  border-bottom: 1px dotted var(--border);
+  padding-bottom: 3px;
+}
+
+.clock-city {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.clock-time {
+  font-weight: bold;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.epoch {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.epoch code {
+  font-size: 11px;
+}
+
+.small-button {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+.small-button:hover {
+  background: #d3dacb;
+}
+
+.weather-main {
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.weather-details {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.weather-footer {
+  margin-top: 8px;
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.prayer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.prayer {
+  background: var(--panel2);
+  padding: 7px 4px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.prayer-name {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.prayer-time {
+  font-weight: bold;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+/* BOOKMARKS - 4CHAN NAV STYLE */
+
+.bookmark-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bookmark-toolbar input {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 9px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  outline: none;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.add-button {
+  background: var(--accent);
+  border: 1px solid #7e9275;
+  color: white;
+  padding: 6px 11px;
+  font-size: 11px;
+}
+
+.bookmark-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.bookmark-category {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+
+.category-heading {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--border);
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+}
+
+.category-links {
+  padding: 7px 9px;
+}
+
+.bookmark-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 0;
+  min-width: 0;
+}
+
+.bookmark-entry::before {
+  content: "»";
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.bookmark-entry a {
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+
+.bookmark-entry small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.remove-bookmark {
+  border: 0;
+  background: none;
+  color: var(--danger);
+  padding: 0 2px;
+  font-size: 11px;
+  opacity: .45;
+}
+
+.remove-bookmark:hover {
+  opacity: 1;
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 15px;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 30px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+footer a {
+  margin: 0 5px;
+}
+
+/* MODAL */
+
+dialog {
+  width: min(440px, calc(100% - 25px));
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0;
+  box-shadow: 0 10px 40px #0003;
+}
+
+dialog::backdrop {
+  background: #27332988;
+  backdrop-filter: blur(2px);
+}
+
+.modal-head {
+  background: var(--panel2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-head strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.modal-close {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.modal-body {
+  padding: 15px;
+}
+
+.modal-result {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+}
+
+.modal-description {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.form-field {
+  display: block;
+  margin-bottom: 11px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.modal-actions button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.modal-actions .primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+#help-content {
+  font-size: 11px;
+}
+
+#help-content code {
+  color: var(--link);
+}
+
+@media (max-width: 650px) {
+  #page {
+    margin: 14px auto;
+  }
+
+  .bookmark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .widget-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .bookmark-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clock-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="page">
+
+  <div class="topline">
+    <span>★ PERSONAL WEB PORTAL</span>
+    <span id="online-status">SYSTEM ONLINE</span>
+  </div>
+
+  <header>
+    <div class="banner">
+      <img id="banner-image" src="rimgs/images.jpg" alt="Random landscape">
+      <div class="banner-label">A LITTLE CORNER OF THE INTERNET</div>
+    </div>
+
+    <div class="intro">
+      <h1>Welcome to my web desk.</h1>
+      <p>A personal collection of useful places on the internet.</p>
+    </div>
+  </header>
+
+  <!-- SEARCH -->
+
+  <form class="search-area" id="search-form">
+    <span class="search-icon">⌕</span>
+    <input
+      id="search-input"
+      type="text"
+      placeholder="Search the web, or try @github or /calc ..."
+      autocomplete="off"
+      spellcheck="false"
+    >
+    <button type="submit">SEARCH ↵</button>
+  </form>
+
+  <div class="search-hint">
+    @app keywords · /calc expression · /unit value from to · /help
+  </div>
+
+  <!-- WIDGETS -->
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Dashboard</h2>
+      <span>YOUR DAILY INFORMATION</span>
+    </div>
+
+    <div class="widget-grid">
+
+      <!-- DATE -->
+
+      <div class="widget">
+        <div class="widget-title">▣ Date & Calendar</div>
+        <div class="date-main" id="gregorian-date">Loading...</div>
+        <div class="date-sub" id="gregorian-full"></div>
+        <div class="hijri" id="hijri-date">Loading Hijri date...</div>
+      </div>
+
+      <!-- WORLD CLOCK -->
+
+      <div class="widget">
+        <div class="widget-title">◷ World Clock</div>
+        <div class="clock-list" id="clock-list"></div>
+
+        <div class="epoch">
+          <div>
+            <div class="clock-city">UNIX TIMESTAMP (SECONDS)</div>
+            <code id="epoch-time">0</code>
+          </div>
+          <button class="small-button" id="copy-epoch">COPY</button>
+        </div>
+      </div>
+
+      <!-- WEATHER -->
+
+      <div class="widget">
+        <div class="widget-title">☁ Weather · Glenmore</div>
+        <div class="weather-main" id="weather-temp">--°C</div>
+        <div id="weather-description">Loading weather...</div>
+        <div class="weather-details" id="weather-details"></div>
+        <div class="weather-footer">
+          <span id="weather-location">Glenmore, Banyuwangi</span>
+          <span id="weather-updated">--</span>
+        </div>
+      </div>
+
+      <!-- PRAYER TIMES -->
+
+      <div class="widget">
+        <div class="widget-title">☾ Prayer Times · Glenmore</div>
+        <div class="prayer-grid" id="prayer-grid">
+          <div class="status">Loading prayer times...</div>
+        </div>
+        <div class="status" id="prayer-status">
+          Calculation method: Singapore
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SAVED PAGES -->
+
+  <section class="section" id="saved-section">
+    <div class="section-heading">
+      <h2>Saved Pages</h2>
+      <span id="bookmark-count" class="right">0 PAGES</span>
+    </div>
+
+    <div class="bookmark-toolbar">
+      <input id="bookmark-filter"
+        type="search"
+        placeholder="Filter saved websites..."
+      >
+      <button class="add-button" id="add-bookmark">+ ADD PAGE</button>
+    </div>
+
+    <div class="bookmark-grid" id="bookmark-grid"></div>
+  </section>
+
+  <footer>
+    <div>MADE FOR PERSONAL USE · EST. 2026</div>
+    <div style="margin-top:5px">
+      <a href="#" id="export-bookmarks">EXPORT</a> ·
+      <a href="#" id="import-bookmarks">IMPORT</a> ·
+      <a href="#" id="reset-bookmarks">RESET DEFAULTS</a>
+    </div>
+    <div style="margin-top:5px">Best viewed with curiosity ★</div>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </footer>
+
+</div>
+
+<!-- SHARED MODAL -->
+
+<dialog id="modal">
+  <div class="modal-head">
+    <strong id="modal-title">INFORMATION</strong>
+    <button class="modal-close" id="modal-close">×</button>
+  </div>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+
+<script>
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const CONFIG = {
+  location: {
+    name: "Glenmore",
+    latitude: -8.283,
+    longitude: 114.05
+  },
+
+  // Aladhan calculation method 20:
+  // Singapore (commonly used in Indonesia/Malaysia).
+  prayerMethod: 20,
+
+  weatherRefresh: 30 * 60 * 1000
+};
+
+
+/* =====================================
+   SEARCH ENGINES
+===================================== */
+
+const ENGINES = {
+  google: q => "https://www.google.com/search?q=" + encodeURIComponent(q),
+  duckduckgo: q => "https://duckduckgo.com/?q=" + encodeURIComponent(q),
+  ddg: q => "https://duckduckgo.com/?q=" + encodeURIComponent(q),
+
+  youtube: q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q),
+  yt: q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q),
+
+  github: q => "https://github.com/search?q=" + encodeURIComponent(q),
+  gh: q => "https://github.com/search?q=" + encodeURIComponent(q),
+
+  reddit: q => "https://www.reddit.com/search/?q=" + encodeURIComponent(q),
+  rd: q => "https://www.reddit.com/search/?q=" + encodeURIComponent(q),
+
+  wikipedia: q => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(q),
+  wiki: q => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(q),
+
+  stackoverflow: q => "https://stackoverflow.com/search?q=" + encodeURIComponent(q),
+  so: q => "https://stackoverflow.com/search?q=" + encodeURIComponent(q),
+
+  maps: q => "https://www.google.com/maps/search/" + encodeURIComponent(q),
+  mdn: q => "https://developer.mozilla.org/en-US/search?q=" + encodeURIComponent(q),
+
+  bing: q => "https://www.bing.com/search?q=" + encodeURIComponent(q)
+};
+
+
+/* =====================================
+   MODAL UTILITIES
+===================================== */
+
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+
+function showModal(title, html) {
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modal.showModal();
+}
+
+document.getElementById("modal-close").onclick = () => modal.close();
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) modal.close();
+});
+
+
+/* =====================================
+   SEARCH COMMANDS
+===================================== */
+
+document.getElementById("search-form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const input = document.getElementById("search-input");
+  const query = input.value.trim();
+
+  if (!query) return;
+
+  handleSearch(query);
+});
+
+function handleSearch(query) {
+  // Local utilities
+  if (query.startsWith("/")) {
+    const [command, ...args] = query.slice(1).trim().split(/\s+/);
+
+    switch ((command || "").toLowerCase()) {
+      case "calc":
+      case "calculate":
+        return calculateCommand(args.join(" "));
+
+      case "unit":
+      case "convert":
+        return unitCommand(args.join(" "));
+
+      case "help":
+        return helpCommand();
+
+      case "saved":
+        return savedCommand(args.join(" "));
+
+      case "add":
+        return openBookmarkForm();
+
+      default:
+        return showModal("UNKNOWN COMMAND", `
+          <p>Unknown command: <code>/${escapeHTML(command || "")}</code></p>
+          <p>Try <code>/help</code> to see available commands.</p>
+        `);
+    }
+  }
+
+  // App search
+  const match = query.match(/^@([a-zA-Z0-9_-]+)(?:\s+(.+))?$/);
+
+  if (match) {
+    const app = match[1].toLowerCase();
+    const keywords = (match[2] || "").trim();
+
+    if (app === "saved") return savedCommand(keywords);
+    if (app === "help") return helpCommand();
+
+    const engine = ENGINES[app];
+
+    if (!engine) {
+      return showModal("UNKNOWN APP", `
+        <p><code>@${escapeHTML(app)}</code> is not registered.</p>
+        <p>Try <code>/help</code> for available search providers.</p>
+      `);
+    }
+
+    if (!keywords) {
+      return showModal("SEARCH", `
+        <p>Usage: <code>@${escapeHTML(app)} keywords</code></p>
+      `);
+    }
+
+    window.location.href = engine(keywords);
+    return;
+  }
+
+  // Normal searches use DuckDuckGo
+  window.location.href = ENGINES.duckduckgo(query);
+}
+
+
+/* =====================================
+   SAFE CALCULATOR
+===================================== */
+
+function evaluateExpression(source) {
+  const input = source.replace(/\s+/g, "").toLowerCase();
+
+  if (!input || input.length > 200) {
+    throw new Error("Invalid expression.");
+  }
+
+  const tokens = input.match(
+    /(?:\d+(?:\.\d*)?|\.\d+|pi|e|[()+\-*/%^])/g
+  );
+
+  if (!tokens || tokens.join("") !== input) {
+    throw new Error("Unsupported characters or syntax.");
+  }
+
+  let position = 0;
+
+  function primary() {
+    const token = tokens[position++];
+
+    if (token === undefined) throw new Error("Unexpected end.");
+
+    if (token === "(") {
+      const result = expression();
+      if (tokens[position++] !== ")") {
+        throw new Error("Missing closing parenthesis.");
+      }
+      return result;
+    }
+
+    if (token === "pi") return Math.PI;
+    if (token === "e") return Math.E;
+
+    const number = Number(token);
+
+    if (Number.isNaN(number)) {
+      throw new Error("Invalid number.");
+    }
+
+    return number;
+  }
+
+  function power() {
+    const left = primary();
+
+    if (tokens[position] === "^") {
+      position++;
+      return Math.pow(left, unary());
+    }
+
+    return left;
+  }
+
+  function unary() {
+    if (tokens[position] === "+") {
+      position++;
+      return unary();
+    }
+
+    if (tokens[position] === "-") {
+      position++;
+      return -unary();
+    }
+
+    return power();
+  }
+
+  function term() {
+    let result = unary();
+
+    while (["*", "/", "%"].includes(tokens[position])) {
+      const operator = tokens[position++];
+
+      const right = unary();
+
+      if (operator === "*") result *= right;
+      if (operator === "/") result /= right;
+      if (operator === "%") result %= right;
+    }
+
+    return result;
+  }
+
+  function expression() {
+    let result = term();
+
+    while (["+", "-"].includes(tokens[position])) {
+      const operator = tokens[position++];
+      const right = term();
+
+      result = operator === "+" ? result + right : result - right;
+    }
+
+    return result;
+  }
+
+  const result = expression();
+
+  if (position !== tokens.length) {
+    throw new Error("Unexpected token.");
+  }
+
+  if (!Number.isFinite(result)) {
+    throw new Error("Result is not a finite number.");
+  }
+
+  return result;
+}
+
+function calculateCommand(expression) {
+  try {
+    const result = evaluateExpression(expression);
+
+    showModal("CALCULATOR", `
+      <div class="modal-description">${escapeHTML(expression)}</div>
+      <div class="modal-result">${escapeHTML(formatNumber(result))}</div>
+      <div class="modal-description">Calculation completed locally.</div>
+      <div class="modal-actions">
+        <button onclick="copyText('${String(result)}')">COPY RESULT</button>
+      </div>
+    `);
+  } catch (error) {
+    showModal("CALCULATOR ERROR", `
+      <p>${escapeHTML(error.message)}</p>
+      <p class="modal-description">Example: <code>/calc (4^4) / 2</code></p>
+    `);
+  }
+}
+
+function formatNumber(number) {
+  return Number(number.toPrecision(12)).toLocaleString("en-US", {
+    maximumFractionDigits: 10
+  });
+}
+
+
+/* =====================================
+   UNIT CONVERTER
+===================================== */
+
+const UNITS = {
+  // Length: metres
+  m:  { type: "length", factor: 1 },
+  km: { type: "length", factor: 1000 },
+  cm: { type: "length", factor: 0.01 },
+  mm: { type: "length", factor: 0.001 },
+  mi: { type: "length", factor: 1609.344 },
+  ft: { type: "length", factor: 0.3048 },
+  in: { type: "length", factor: 0.0254 },
+  yd: { type: "length", factor: 0.9144 },
+
+  // Mass: kilograms
+  kg: { type: "mass", factor: 1 },
+  g:  { type: "mass", factor: 0.001 },
+  mg: { type: "mass", factor: 0.000001 },
+  lb: { type: "mass", factor: 0.45359237 },
+  oz: { type: "mass", factor: 0.028349523125 },
+
+  // Time: seconds
+  s:   { type: "time", factor: 1 },
+  sec: { type: "time", factor: 1 },
+  min: { type: "time", factor: 60 },
+  h:   { type: "time", factor: 3600 },
+  day: { type: "time", factor: 86400 },
+
+  // Data: bytes
+  b:  { type: "data", factor: 1 },
+  kb: { type: "data", factor: 1000 },
+  mb: { type: "data", factor: 1000000 },
+  gb: { type: "data", factor: 1000000000 },
+  kib: { type: "data", factor: 1024 },
+  mib: { type: "data", factor: 1048576 },
+  gib: { type: "data", factor: 1073741824 }
+};
+
+function convertUnits(value, from, to) {
+  from = from.toLowerCase();
+  to = to.toLowerCase();
+
+  if (from === to) return value;
+
+  // Temperature
+  if (["c", "f", "k"].includes(from) &&
+      ["c", "f", "k"].includes(to)) {
+
+    let celsius;
+
+    if (from === "c") celsius = value;
+    if (from === "f") celsius = (value - 32) * 5 / 9;
+    if (from === "k") celsius = value - 273.15;
+
+    if (to === "c") return celsius;
+    if (to === "f") return celsius * 9 / 5 + 32;
+    if (to === "k") return celsius + 273.15;
+  }
+
+  const a = UNITS[from];
+  const b = UNITS[to];
+
+  if (!a || !b || a.type !== b.type) {
+    throw new Error("Unknown or incompatible units.");
+  }
+
+  return value * a.factor / b.factor;
+}
+
+function unitCommand(input) {
+  const match = input.match(
+    /^(-?\d+(?:\.\d+)?)\s*([a-z]+)\s+to\s+([a-z]+)$/i
+  );
+
+  if (!match) {
+    return showModal("UNIT CONVERTER", `
+      <p>Usage: <code>/unit 10 km to mi</code></p>
+      <p class="modal-description">
+        Supports length, mass, time, data size, and temperature.
+      </p>
+    `);
+  }
+
+  try {
+    const value = Number(match[1]);
+    const from = match[2];
+    const to = match[3];
+
+    const result = convertUnits(value, from, to);
+
+    showModal("UNIT CONVERTER", `
+      <div class="modal-description">${escapeHTML(match[0])}</div>
+      <div class="modal-result">${formatNumber(result)} ${escapeHTML(to)}</div>
+      <div class="modal-description">Converted locally. No API required.</div>
+      <div class="modal-actions">
+        <button onclick="copyText('${result}')">COPY RESULT</button>
+      </div>
+    `);
+  } catch (error) {
+    showModal("CONVERSION ERROR", `
+      <p>${escapeHTML(error.message)}</p>
+    `);
+  }
+}
+
+
+/* =====================================
+   SEARCH HELP
+===================================== */
+
+function helpCommand() {
+  showModal("COMMAND DIRECTORY", `
+    <div id="help-content">
+      <p><b>SEARCH PROVIDERS</b></p>
+      <p><code>@youtube cats</code> — YouTube</p>
+      <p><code>@github javascript</code> — GitHub</p>
+      <p><code>@reddit linux</code> — Reddit</p>
+      <p><code>@wiki astronomy</code> — Wikipedia</p>
+      <p><code>@mdn flexbox</code> — MDN</p>
+      <p><code>@stackoverflow css</code> — Stack Overflow</p>
+      <p><code>@maps banyuwangi</code> — Maps</p>
+      <p><code>@google keywords</code> — Google</p>
+      <hr>
+      <p><b>LOCAL UTILITIES</b></p>
+      <p><code>/calc 4^4</code> — Calculator</p>
+      <p><code>/unit 10 km to mi</code> — Unit converter</p>
+      <p><code>/saved github</code> — Find saved pages</p>
+      <p><code>/add</code> — Add a bookmark</p>
+      <p><code>/help</code> — This directory</p>
+      <hr>
+      <p>Unprefixed text searches DuckDuckGo.</p>
+    </div>
+  `);
+}
+
+
+/* =====================================
+   BOOKMARK DATA
+===================================== */
+
+const DEFAULT_BOOKMARKS = [
+  {
+    id: "github",
+    name: "GitHub",
+    url: "https://github.com/",
+    category: "Development"
+  },
+  {
+    id: "mdn",
+    name: "MDN Web Docs",
+    url: "https://developer.mozilla.org/",
+    category: "Development"
+  },
+  {
+    id: "stackoverflow",
+    name: "Stack Overflow",
+    url: "https://stackoverflow.com/",
+    category: "Development"
+  },
+  {
+    id: "codepen",
+    name: "CodePen",
+    url: "https://codepen.io/",
+    category: "Development"
+  },
+  {
+    id: "w3schools",
+    name: "W3Schools",
+    url: "https://www.w3schools.com/",
+    category: "Development"
+  },
+  {
+    id: "cloudflare",
+    name: "Cloudflare",
+    url: "https://dash.cloudflare.com/",
+    category: "Development"
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    url: "https://youtube.com/",
+    category: "Media"
+  },
+  {
+    id: "spotify",
+    name: "Spotify",
+    url: "https://open.spotify.com/",
+    category: "Media"
+  },
+  {
+    id: "reddit",
+    name: "Reddit",
+    url: "https://reddit.com/",
+    category: "Community"
+  },
+  {
+    id: "discord",
+    name: "Discord",
+    url: "https://discord.com/app",
+    category: "Community"
+  },
+  {
+    id: "wikipedia",
+    name: "Wikipedia",
+    url: "https://wikipedia.org/",
+    category: "Reference"
+  },
+  {
+    id: "archive",
+    name: "Internet Archive",
+    url: "https://archive.org/",
+    category: "Reference"
+  },
+  {
+    id: "duckduckgo",
+    name: "DuckDuckGo",
+    url: "https://duckduckgo.com/",
+    category: "Search"
+  }
+];
+
+const STORAGE_KEY = "webdesk_bookmarks_v1";
+
+function loadBookmarks() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+
+    if (stored === null) {
+      return DEFAULT_BOOKMARKS.map(item => ({ ...item }));
+    }
+
+    const parsed = JSON.parse(stored);
+
+    if (!Array.isArray(parsed)) throw new Error("Invalid data");
+
+    return parsed.filter(item =>
+      item &&
+      typeof item.name === "string" &&
+      typeof item.url === "string" &&
+      typeof item.category === "string"
+    );
+  } catch (error) {
+    console.error("Could not load bookmarks:", error);
+    return DEFAULT_BOOKMARKS.map(item => ({ ...item }));
+  }
+}
+
+let bookmarks = loadBookmarks();
+
+function saveBookmarks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(bookmarks));
+}
+
+function renderBookmarks(filter = "") {
+  const container = document.getElementById("bookmark-grid");
+  const normalized = filter.toLowerCase();
+
+  container.innerHTML = "";
+
+  const categories = [...new Set(
+    bookmarks.map(item => item.category)
+  )].sort((a, b) => a.localeCompare(b));
+
+  let visibleCount = 0;
+
+  categories.forEach(category => {
+    const entries = bookmarks.filter(item =>
+      item.category === category &&
+      (
+        item.name.toLowerCase().includes(normalized) ||
+        item.url.toLowerCase().includes(normalized) ||
+        item.category.toLowerCase().includes(normalized)
+      )
+    );
+
+    if (!entries.length) return;
+
+    visibleCount += entries.length;
+
+    const section = document.createElement("div");
+    section.className = "bookmark-category";
+
+    const heading = document.createElement("div");
+    heading.className = "category-heading";
+
+    const categoryName = document.createElement("span");
+    categoryName.textContent = category;
+
+    const count = document.createElement("span");
+    count.textContent = entries.length;
+
+    heading.append(categoryName, count);
+
+    const list = document.createElement("div");
+    list.className = "category-links";
+
+    entries.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "bookmark-entry";
+
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.name;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = item.url;
+
+      const remove = document.createElement("button");
+      remove.className = "remove-bookmark";
+      remove.textContent = "×";
+      remove.title = "Remove bookmark";
+
+      remove.onclick = () => {
+        if (!confirm("Remove " + item.name + "?")) return;
+
+        bookmarks = bookmarks.filter(b => b.id !== item.id);
+        saveBookmarks();
+        renderBookmarks(
+          document.getElementById("bookmark-filter").value
+        );
+      };
+
+      row.append(link, remove);
+      list.append(row);
+    });
+
+    section.append(heading, list);
+    container.append(section);
+  });
+
+  if (!visibleCount) {
+    container.innerHTML = `
+      <div class="empty-state">
+        No saved pages found.
+      </div>
+    `;
+  }
+
+  document.getElementById("bookmark-count").textContent =
+    visibleCount + " / " + bookmarks.length + " PAGES";
+}
+
+document.getElementById("bookmark-filter").addEventListener("input", event => {
+  renderBookmarks(event.target.value);
+});
+
+
+/* =====================================
+   ADD BOOKMARK
+===================================== */
+
+function openBookmarkForm() {
+  const categories = [...new Set(
+    bookmarks.map(b => b.category)
+  )];
+
+  showModal("ADD SAVED PAGE", `
+    <form id="bookmark-form">
+      <div class="form-field">
+        <label for="bm-name">WEBSITE NAME</label>
+        <input id="bm-name" required maxlength="80" placeholder="e.g. GitHub">
+      </div>
+
+      <div class="form-field">
+        <label for="bm-url">URL</label>
+        <input id="bm-url" required type="url" placeholder="https://example.com">
+      </div>
+
+      <div class="form-field">
+        <label for="bm-category">CATEGORY</label>
+        <input id="bm-category" list="category-options"
+          required maxlength="40" placeholder="Development">
+        <datalist id="category-options">
+          ${categories.map(c => `<option value="${escapeHTML(c)}">`).join("")}
+        </datalist>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" onclick="modal.close()">CANCEL</button>
+        <button class="primary" type="submit">SAVE PAGE</button>
+      </div>
+    </form>
+  `);
+
+  document.getElementById("bookmark-form").onsubmit = event => {
+    event.preventDefault();
+
+    const name = document.getElementById("bm-name").value.trim();
+    const rawURL = document.getElementById("bm-url").value.trim();
+    const category = document.getElementById("bm-category").value.trim();
+
+    let parsedURL;
+
+    try {
+      parsedURL = new URL(rawURL);
+    } catch {
+      alert("Please enter a valid URL.");
+      return;
+    }
+
+    if (!["http:", "https:"].includes(parsedURL.protocol)) {
+      alert("Only HTTP and HTTPS websites are allowed.");
+      return;
+    }
+
+    bookmarks.push({
+      id: crypto.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now()) + Math.random(),
+      name,
+      url: parsedURL.href,
+      category
+    });
+
+    saveBookmarks();
+    modal.close();
+
+    document.getElementById("bookmark-filter").value = "";
+    renderBookmarks();
+  };
+}
+
+document.getElementById("add-bookmark").onclick = openBookmarkForm;
+
+
+/* =====================================
+   SAVED PAGE SEARCH
+===================================== */
+
+function savedCommand(query) {
+  const filter = document.getElementById("bookmark-filter");
+
+  filter.value = query;
+  renderBookmarks(query);
+
+  modal.close();
+
+  document.getElementById("saved-section").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  if (query && !bookmarks.some(item =>
+    [item.name, item.url, item.category]
+      .some(value => value.toLowerCase().includes(query.toLowerCase()))
+  )) {
+    showModal("NO MATCHES", `
+      <p>No saved pages match <b>${escapeHTML(query)}</b>.</p>
+    `);
+  }
+}
+
+
+/* =====================================
+   BOOKMARK IMPORT / EXPORT
+===================================== */
+
+document.getElementById("export-bookmarks").onclick = event => {
+  event.preventDefault();
+
+  const blob = new Blob(
+    [JSON.stringify(bookmarks, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "webdesk-bookmarks.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById("import-bookmarks").onclick = event => {
+  event.preventDefault();
+  document.getElementById("import-file").click();
+};
+
+document.getElementById("import-file").onchange = async event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+    const data = JSON.parse(await file.text());
+
+    if (!Array.isArray(data)) throw new Error("Invalid JSON format");
+
+    const validated = data.map(item => {
+      if (
+        !item ||
+        typeof item.name !== "string" ||
+        typeof item.url !== "string" ||
+        typeof item.category !== "string"
+      ) {
+        throw new Error("Invalid bookmark entry");
+      }
+
+      const url = new URL(item.url);
+
+      if (!["http:", "https:"].includes(url.protocol)) {
+        throw new Error("Unsupported URL protocol");
+      }
+
+      return {
+        id: String(item.id || crypto.randomUUID()),
+        name: item.name.slice(0, 80),
+        url: url.href,
+        category: item.category.slice(0, 40)
+      };
+    });
+
+    if (!confirm("Replace your current bookmarks with " +
+      validated.length + " imported pages?")) return;
+
+    bookmarks = validated;
+    saveBookmarks();
+    renderBookmarks();
+
+    alert("Bookmarks imported successfully.");
+  } catch (error) {
+    alert("Import failed: " + error.message);
+  }
+
+  event.target.value = "";
+};
+
+document.getElementById("reset-bookmarks").onclick = event => {
+  event.preventDefault();
+
+  if (!confirm("Reset all bookmarks to the default list?")) return;
+
+  bookmarks = DEFAULT_BOOKMARKS.map(item => ({ ...item }));
+  saveBookmarks();
+  renderBookmarks();
+};
+
+
+/* =====================================
+   DATE & HIJRI CALENDAR
+===================================== */
+
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+});
+
+const hijriFormatter = new Intl.DateTimeFormat(
+  "en-u-ca-islamic-umalqura",
+  {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }
+);
+
+function updateDate() {
+  const now = new Date();
+
+  document.getElementById("gregorian-date").textContent =
+    now.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+
+  document.getElementById("gregorian-full").textContent =
+    dateFormatter.format(now);
+
+  try {
+    document.getElementById("hijri-date").textContent =
+      hijriFormatter.format(now) + " AH";
+  } catch {
+    document.getElementById("hijri-date").textContent =
+      "Hijri calendar unavailable";
+  }
+}
+
+
+/* =====================================
+   WORLD CLOCK
+===================================== */
+
+const CLOCKS = [
+  { name: "LOCAL", zone: null },
+  { name: "UTC", zone: "UTC" },
+  { name: "TOKYO", zone: "Asia/Tokyo" },
+  { name: "MOSCOW", zone: "Europe/Moscow" },
+  { name: "FRANKFURT", zone: "Europe/Berlin" },
+  { name: "AMSTERDAM", zone: "Europe/Amsterdam" },
+  { name: "NEW YORK", zone: "America/New_York" },
+  { name: "SAN FRANCISCO", zone: "America/Los_Angeles" }
+];
+
+const clockContainer = document.getElementById("clock-list");
+
+CLOCKS.forEach((clock, index) => {
+  const row = document.createElement("div");
+  row.className = "clock-item";
+
+  const city = document.createElement("span");
+  city.className = "clock-city";
+  city.textContent = clock.name;
+
+  const time = document.createElement("span");
+  time.className = "clock-time";
+  time.id = "clock-" + index;
+  time.textContent = "--:--:--";
+
+  row.append(city, time);
+  clockContainer.append(row);
+});
+
+function updateClocks() {
+  const now = new Date();
+
+  CLOCKS.forEach((clock, index) => {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+      ...(clock.zone ? { timeZone: clock.zone } : {})
+    });
+
+    document.getElementById("clock-" + index).textContent =
+      formatter.format(now);
+  });
+
+  document.getElementById("epoch-time").textContent =
+    Math.floor(now.getTime() / 1000);
+}
+
+document.getElementById("copy-epoch").onclick = () => {
+  copyText(document.getElementById("epoch-time").textContent);
+};
+
+
+/* =====================================
+   WEATHER - OPEN-METEO
+===================================== */
+
+const WEATHER_CODES = {
+  0: "Clear sky",
+  1: "Mainly clear",
+  2: "Partly cloudy",
+  3: "Overcast",
+  45: "Fog",
+  48: "Depositing rime fog",
+  51: "Light drizzle",
+  53: "Moderate drizzle",
+  55: "Dense drizzle",
+  61: "Slight rain",
+  63: "Moderate rain",
+  65: "Heavy rain",
+  71: "Slight snow",
+  73: "Moderate snow",
+  75: "Heavy snow",
+  80: "Rain showers",
+  81: "Moderate showers",
+  82: "Violent showers",
+  95: "Thunderstorm",
+  96: "Thunderstorm with hail",
+  99: "Heavy thunderstorm"
+};
+
+async function loadWeather() {
+  const { latitude, longitude } = CONFIG.location;
+
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+
+  url.search = new URLSearchParams({
+    latitude,
+    longitude,
+    current: "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
+    timezone: "Asia/Jakarta"
+  });
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("Weather API unavailable");
+
+    const data = await response.json();
+    const current = data.current;
+
+    document.getElementById("weather-temp").textContent =
+      Math.round(current.temperature_2m) + "°C";
+
+    document.getElementById("weather-description").textContent =
+      WEATHER_CODES[current.weather_code] || "Unknown conditions";
+
+    document.getElementById("weather-details").textContent =
+      "Humidity " + current.relative_humidity_2m + "% · Wind " +
+      current.wind_speed_10m + " km/h";
+
+    document.getElementById("weather-updated").textContent =
+      "Updated " + current.time.slice(11, 16);
+
+  } catch (error) {
+    document.getElementById("weather-description").textContent =
+      "Weather unavailable";
+    console.error(error);
+  }
+}
+
+
+/* =====================================
+   PRAYER TIMES - ALADHAN
+===================================== */
+
+function addMinutes(time, minutes) {
+  const [hours, mins] = time.split(":").map(Number);
+
+  const date = new Date();
+  date.setHours(hours, mins + minutes, 0, 0);
+
+  return date.toTimeString().slice(0, 5);
+}
+
+async function loadPrayerTimes() {
+  const { latitude, longitude } = CONFIG.location;
+
+  const params = new URLSearchParams({
+    latitude,
+    longitude,
+    method: CONFIG.prayerMethod,
+    timezonestring: "Asia/Jakarta"
+  });
+
+  const url =
+    "https://api.aladhan.com/v1/timings/" +
+    Math.floor(Date.now() / 1000) + "?" + params;
+
+  const container = document.getElementById("prayer-grid");
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("Prayer API unavailable");
+
+    const result = await response.json();
+
+    if (result.code !== 200) {
+      throw new Error("Invalid prayer API response");
+    }
+
+    const timings = result.data.timings;
+
+    // Dhuha is estimated 15 minutes after sunrise.
+    const dhuha = addMinutes(timings.Sunrise, 15);
+
+    const prayers = [
+      ["Subuh", timings.Fajr],
+      ["Dhuha", dhuha],
+      ["Dzuhur", timings.Dhuhr],
+      ["Asr", timings.Asr],
+      ["Magrib", timings.Maghrib],
+      ["Isha", timings.Isha]
+    ];
+
+    container.innerHTML = "";
+
+    prayers.forEach(([name, time]) => {
+      const item = document.createElement("div");
+      item.className = "prayer";
+
+      const label = document.createElement("div");
+      label.className = "prayer-name";
+      label.textContent = name;
+
+      const value = document.createElement("div");
+      value.className = "prayer-time";
+      value.textContent = time;
+
+      item.append(label, value);
+      container.append(item);
+    });
+
+    document.getElementById("prayer-status").textContent =
+      "Aladhan · Method 20 · Asia/Jakarta · Dhuha estimated";
+
+  } catch (error) {
+    container.innerHTML =
+      '<div class="status">Prayer times unavailable.</div>';
+
+    console.error(error);
+  }
+}
+
+
+/* =====================================
+   UTILITIES
+===================================== */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(String(text));
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.append(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+}
+
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+// Append a cache-busting parameter to refresh the banner.
+// This only returns a different image if the server supplies
+// random content at this endpoint.
+document.getElementById("banner-image").src =
+  "rimgs/images.jpg?v=" + Date.now();
+
+renderBookmarks();
+updateDate();
+updateClocks();
+
+loadWeather();
+loadPrayerTimes();
+
+setInterval(updateDate, 60 * 1000);
+setInterval(updateClocks, 1000);
+
+setInterval(loadWeather, CONFIG.weatherRefresh);
+
+// Refresh prayer times after local midnight.
+setInterval(loadPrayerTimes, 60 * 60 * 1000);
+
+</script>
+</body>
+</html>
