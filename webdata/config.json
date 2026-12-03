@@ -1,0 +1,24 @@
+
+{
+  "siteName": "HOME",
+  "banner": "assets/banner.jpg",
+  "weather": {
+    "latitude": -8.283,
+    "longitude": 114.05,
+    "location": "Glenmore, Banyuwangi"
+  },
+  "prayer": {
+    "latitude": -8.283,
+    "longitude": 114.05,
+    "location": "Glenmore, Banyuwangi",
+    "method": 20,
+    "school": 0,
+    "timezone": "Asia/Jakarta",
+    "dhuhaOffsetMinutes": 15
+  },
+  "search": {
+    "default": "ddg",
+    "openInNewTab": false
+  }
+}
+

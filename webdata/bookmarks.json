@@ -1,0 +1,158 @@
+
+{
+  "categories": [
+    {
+      "name": "SOCIAL",
+      "links": [
+        { "name": "Reddit", "url": "https://www.reddit.com/" },
+        { "name": "YouTube", "url": "https://www.youtube.com/" },
+        { "name": "Instagram", "url": "https://www.instagram.com/" },
+        { "name": "X / Twitter", "url": "https://x.com/" },
+        { "name": "Facebook", "url": "https://www.facebook.com/" },
+        { "name": "Discord", "url": "https://discord.com/app" },
+        { "name": "Telegram", "url": "https://web.telegram.org/" },
+        { "name": "WhatsApp", "url": "https://web.whatsapp.com/" },
+        { "name": "4chan", "url": "https://www.4chan.org/" },
+        { "name": "TheoTown Forum", "url": "https://forum.theotown.com/" },
+        { "name": "XDA Forums", "url": "https://xdaforums.com/" },
+        { "name": "PCA Svetikas", "url": "https://pca.svetikas.lt/" },
+        { "name": "JanitorAI", "url": "https://janitorai.com/" }
+      ]
+    },
+    {
+      "name": "GOOGLE & UT",
+      "links": [
+        { "name": "Gmail", "url": "https://mail.google.com/" },
+        { "name": "Google Drive", "url": "https://drive.google.com/" },
+        { "name": "Google Docs", "url": "https://docs.google.com/" },
+        { "name": "Google Sheets", "url": "https://sheets.google.com/" },
+        { "name": "Google Slides", "url": "https://slides.google.com/" },
+        { "name": "Google Calendar", "url": "https://calendar.google.com/" },
+        { "name": "Google Photos", "url": "https://photos.google.com/" },
+        { "name": "Google Keep", "url": "https://keep.google.com/" },
+        { "name": "Google Maps", "url": "https://maps.google.com/" },
+        { "name": "Google Account", "url": "https://myaccount.google.com/" },
+        { "name": "UT Website", "url": "https://www.ut.ac.id/" },
+        { "name": "MyUT", "url": "https://myut.ut.ac.id/" },
+        { "name": "UT E-learning", "url": "https://elearning.ut.ac.id/" },
+        { "name": "UT Digital Library", "url": "https://pustaka.ut.ac.id/" },
+        { "name": "UT Admission", "url": "https://admisi-sia.ut.ac.id/" },
+        { "name": "UT Hallo", "url": "https://hallo-ut.ut.ac.id/" }
+      ]
+    },
+    {
+      "name": "AI & RESEARCH",
+      "links": [
+        { "name": "ChatGPT", "url": "https://chatgpt.com/" },
+        { "name": "Claude", "url": "https://claude.ai/" },
+        { "name": "Perplexity", "url": "https://www.perplexity.ai/" },
+        { "name": "DeepSeek", "url": "https://chat.deepseek.com/" },
+        { "name": "Gemini", "url": "https://gemini.google.com/" },
+        { "name": "Wikipedia EN", "url": "https://en.wikipedia.org/" },
+        { "name": "Wikipedia ID", "url": "https://id.wikipedia.org/" },
+        { "name": "Google Scholar", "url": "https://scholar.google.com/" },
+        { "name": "Internet Archive", "url": "https://archive.org/" }
+      ]
+    },
+    {
+      "name": "DEV & TECH",
+      "links": [
+        { "name": "GitHub", "url": "https://github.com/" },
+        { "name": "GitLab", "url": "https://gitlab.com/" },
+        { "name": "Stack Overflow", "url": "https://stackoverflow.com/" },
+        { "name": "W3Schools", "url": "https://www.w3schools.com/" },
+        { "name": "MDN Web Docs", "url": "https://developer.mozilla.org/" },
+        { "name": "ArchWiki", "url": "https://wiki.archlinux.org/" },
+        { "name": "JSONLint", "url": "https://jsonlint.com/" },
+        { "name": "DeepL", "url": "https://www.deepl.com/translator" },
+        { "name": "TinyWow", "url": "https://tinywow.com/" },
+        { "name": "MediaFire", "url": "https://www.mediafire.com/" },
+        { "name": "Bitly", "url": "https://bitly.com/" },
+        { "name": "F-Droid", "url": "https://f-droid.org/" },
+        { "name": "AdGuard DNS", "url": "https://adguard-dns.io/" },
+        { "name": "Proton VPN", "url": "https://protonvpn.com/" },
+        { "name": "Proton Mail", "url": "https://mail.proton.me/" },
+        { "name": "KWGT Docs", "url": "https://docs.kustom.rocks/" },
+        { "name": "Duolingo", "url": "https://www.duolingo.com/" },
+        { "name": "Can I Use", "url": "https://caniuse.com/" },
+        { "name": "Regex101", "url": "https://regex101.com/" },
+        { "name": "CodePen", "url": "https://codepen.io/" },
+        { "name": "DevDocs", "url": "https://devdocs.io/" },
+        { "name": "AlternativeTo", "url": "https://alternativeto.net/" }
+      ]
+    },
+    {
+      "name": "THEOTOWN",
+      "links": [
+        { "name": "TheoTown Website", "url": "https://www.theotown.com/" },
+        { "name": "TheoTown Forum", "url": "https://forum.theotown.com/" },
+        { "name": "TheoTown Docs", "url": "https://www.theotown.com/doc/" },
+        { "name": "TheoTown Plugins", "url": "https://www.theotown.com/plugins/" },
+        { "name": "TheoTown Reddit", "url": "https://www.reddit.com/r/theotown/" }
+      ]
+    },
+    {
+      "name": "MEDIA",
+      "links": [
+        { "name": "Spotify", "url": "https://open.spotify.com/" },
+        { "name": "SoundCloud", "url": "https://soundcloud.com/" },
+        { "name": "Radio Garden", "url": "https://radio.garden/" },
+        { "name": "YouTube Music", "url": "https://music.youtube.com/" }
+      ]
+    },
+    {
+      "name": "GAMES",
+      "links": [
+        { "name": "Steam", "url": "https://store.steampowered.com/" },
+        { "name": "itch.io", "url": "https://itch.io/" },
+        { "name": "Planet Minecraft", "url": "https://www.planetminecraft.com/" },
+        { "name": "Chunkbase Seed Map", "url": "https://www.chunkbase.com/apps/seed-map" },
+        { "name": "NameMC", "url": "https://namemc.com/" },
+        { "name": "The Skindex", "url": "https://www.minecraftskins.com/" },
+        { "name": "Minecraft Wiki", "url": "https://minecraft.wiki/" },
+        { "name": "Modrinth", "url": "https://modrinth.com/" },
+        { "name": "CurseForge", "url": "https://www.curseforge.com/minecraft" }
+      ]
+    },
+    {
+      "name": "PAYMENTS & SUPPORT",
+      "links": [
+        { "name": "PayPal", "url": "https://www.paypal.com/" },
+        { "name": "ShopeePay", "url": "https://shopeepay.co.id/" },
+        { "name": "Saweria", "url": "https://saweria.co/" },
+        { "name": "Trakteer", "url": "https://trakteer.id/" },
+        { "name": "Ko-fi", "url": "https://ko-fi.com/" },
+        { "name": "Patreon", "url": "https://www.patreon.com/" },
+        { "name": "Lynk", "url": "https://lynk.id/" }
+      ]
+    },
+    {
+      "name": "SHOPPING & SERVICES",
+      "links": [
+        { "name": "Shopee", "url": "https://shopee.co.id/" },
+        { "name": "Tokopedia", "url": "https://www.tokopedia.com/" },
+        { "name": "Blibli", "url": "https://www.blibli.com/" },
+        { "name": "Telkomsel", "url": "https://www.telkomsel.com/" }
+      ]
+    },
+    {
+      "name": "MAPS & WEATHER",
+      "links": [
+        { "name": "OpenStreetMap", "url": "https://www.openstreetmap.org/" },
+        { "name": "Open-Meteo", "url": "https://open-meteo.com/" },
+        { "name": "Time.is", "url": "https://time.is/" },
+        { "name": "BMKG", "url": "https://www.bmkg.go.id/" },
+        { "name": "BMKG Earthquakes", "url": "https://www.bmkg.go.id/gempabumi/" }
+      ]
+    },
+    {
+      "name": "READING",
+      "links": [
+        { "name": "MangaDex", "url": "https://mangadex.org/" },
+        { "name": "Quran.com", "url": "https://quran.com/" },
+        { "name": "Project Gutenberg", "url": "https://www.gutenberg.org/" },
+        { "name": "Wikisource", "url": "https://wikisource.org/" }
+      ]
+    }
+  ]
+}
