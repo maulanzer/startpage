@@ -130,9 +130,8 @@ async function initialize() {
     DATA.config = config;
     DATA.bookmarks = bookmarks;
 
-    initializeBanner();
-    setupSearch();
-    initializeBookmarkSystem();
+   initializeBanner();
+   initializeBookmarkSystem();
 
     updateLocalDate();
     updateLocalDeviceTime();
